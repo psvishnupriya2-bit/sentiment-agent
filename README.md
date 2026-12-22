@@ -41,7 +41,9 @@ python collect_posts.py    # LIHKG and Naver posts -> hk_posts.csv, kr_posts.csv
 python clean_posts.py      # keep last 10 days, UTC time
 python collect_news.py     # Exa news -> news.csv
 python score_sentiment.py  # sentiment scores
+python add_weights.py      # engagement weights -> hk_weighted.csv, kr_weighted.csv
 python build_summary.py    # one row per stock -> summary.csv
+python detect_position.py  # position label per ticker -> positions.csv
 python predict.py          # n+1 prediction and test -> predictions.csv
 python make_report.py      # visual report -> report.html
 ```
