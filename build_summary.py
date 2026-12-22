@@ -1,25 +1,30 @@
+import numpy as np
 import pandas as pd
 from tickers import HK_STOCKS, KR_STOCKS
 
 names = {**HK_STOCKS, **KR_STOCKS}
 
 prices = pd.read_csv("prices.csv", parse_dates=["Date"])
-hk = pd.read_csv("hk_scored.csv")
-kr = pd.read_csv("kr_scored.csv")
+hk = pd.read_csv("hk_weighted.csv")
+kr = pd.read_csv("kr_weighted.csv")
 news = pd.read_csv("news_scored.csv")
 
-# social posts from both countries in one table
-social = pd.concat([hk[["ticker", "score"]], kr[["ticker", "score"]]])
+# social posts from both countries in one table (with weights)
+social = pd.concat([hk[["ticker", "score", "weight"]], kr[["ticker", "score", "weight"]]])
+social = social.dropna(subset=["ticker"])
 
 rows = []
 for ticker, name in names.items():
     p = prices[prices["ticker"] == ticker].sort_values("Date")
     last20 = p.tail(20)
 
-    s = social[social["ticker"] == ticker]["score"]
+    s = social[social["ticker"] == ticker]
     n = news[news["ticker"] == ticker]["score"]
 
-    social_score = s.mean() if len(s) > 0 else 0
+    if len(s) > 0:
+        social_score = (s["score"] * s["weight"]).sum() / s["weight"].sum()
+    else:
+        social_score = 0
     news_score = n.mean() if len(n) > 0 else 0
     combined = 0.5 * social_score + 0.5 * news_score
 
