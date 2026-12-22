@@ -75,3 +75,15 @@ python make_report.py      # visual report -> report.html
 - Weight posts by likes, views and verified-holder badge.
 - Use a multilingual sentiment model for Chinese and Korean text.
 - Collect more days of data and test again.
+
+## Added after the first version
+- `add_weights.py`: every post gets a weight from its likes, dislikes, views
+  (Korea) or likes and replies (Hong Kong). Verified holders count 1.5 times
+  more. This changed the Hong Kong scores a lot (HSBC social score went from
+  -0.333 to -0.115) and the Korean scores only a little, because most Korean
+  posts have no likes.
+- `detect_position.py`: counts words that show buying, holding or selling, and
+  gives each ticker a position label (saved in `positions.csv`). Samsung shows
+  "Mostly holding / buying". Tencent and Alibaba have no posts, so no label.
+- HSBC, Xiaomi and Meituan have only 1 to 3 posts each, so their social
+  scores are fragile and their Bullish or Neutral label comes mostly from news.
